@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fit I Q - 문제 출제 화면</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 800px;
+            overflow: hidden;
+        }
+
+        /* Header & Progress Bar */
+        .header {
+            padding: 30px 40px 20px;
+            background: #f8f9fa;
+        }
+
+        .progress-container {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease-in-out;
+            width: 0%;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 10px;
+            color: #666;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Question Card */
+        .question-card {
+            padding: 40px;
+        }
+
+        .question-number {
+            color: #667eea;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-size: 22px;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        /* Options */
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .option-btn {
+            padding: 20px 25px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            font-size: 16px;
+            color: #555;
+            transition: all 0.3s ease;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .option-btn.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+
+        .option-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .option-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Navigation */
+        .navigation {
+            padding: 0 40px 40px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .nav-btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-btn.prev {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .nav-btn.prev:hover {
+            background: #e0e0e0;
+            transform: translateX(-5px);
+        }
+
+        .nav-btn.next {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white;
+            margin-left: auto;
+        }
+
+        .nav-btn.next:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .options {
+                grid-template-columns: 1fr;
+            }
+
+            .question-card {
+                padding: 30px 20px;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .navigation {
+                padding: 0 20px 30px;
+            }
+
+            .question-text {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header with Progress Bar -->
+        <div class="header">
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="progress-text" id="progressText">문제 1 / 10</div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="question-card">
+            <div class="question-number" id="questionNumber">Question 1</div>
+            <div class="question-text" id="questionText">
+                로딩 중...
+            </div>
+
+            <!-- Options -->
+            <div class="options" id="optionsContainer">
+                <button class="option-btn" data-index="0">선택지 1</button>
+                <button class="option-btn" data-index="1">선택지 2</button>
+                <button class="option-btn" data-index="2">선택지 3</button>
+                <button class="option-btn" data-index="3">선택지 4</button>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-btn prev" id="prevBtn">
+                <span>←</span> 이전 문제
+            </button>
+            <button class="nav-btn next" id="nextBtn">
+                다음 문제 <span>→</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Sample questions data
+        const questions = [
+            {
+                question: "HTML에서 가장 큰 제목 태그는 무엇인가요?",
+                options: ["<h6>", "<h1>", "<head>", "<header>"],
+                correct: 1
+            },
+            {
+                question: "CSS에서 배경색을 설정하는 속성은 무엇인가요?",
+                options: ["color", "background-color", "bgcolor", "background-image"],
+                correct: 1
+            },
+            {
+                question: "JavaScript에서 변수를 선언하는 키워드가 아닌 것은?",
+                options: ["var", "let", "const", "define"],
+                correct: 3
+            },
+            {
+                question: "HTTP의 기본 포트 번호는 무엇인가요?",
+                options: ["21", "80", "443", "8080"],
+                correct: 1
+            },
+            {
+                question: "React에서 상태를 관리하는 Hook은?",
+                options: ["useEffect", "useState", "useContext", "useReducer"],
+                correct: 1
+            },
+            {
+                question: "Git에서 브랜치를 생성하는 명령어는?",
+                options: ["git new", "git create", "git branch", "git make"],
+                correct: 2
+            },
+            {
+                question: "CSS Flexbox에서 메인 축을 설정하는 속성은?",
+                options: ["flex-direction", "justify-content", "align-items", "flex-wrap"],
+                correct: 0
+            },
+            {
+                question: "JavaScript에서 배열의 길이를 얻는 속성은?",
+                options: ["size", "count", "length", "total"],
+                correct: 2
+            },
+            {
+                question: "HTML5에서 시맨틱 태그가 아닌 것은?",
+                options: ["<div>", "<article>", "<section>", "<nav>"],
+                correct: 0
+            },
+            {
+                question: "API에서 GET 요청의 주요 특징은?",
+                options: ["데이터 수정", "데이터 삭제", "데이터 조회", "데이터 생성"],
+                correct: 2
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        const userAnswers = new Array(questions.length).fill(null);
+
+        // DOM Elements
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const questionNumber = document.getElementById('questionNumber');
+        const questionText = document.getElementById('questionText');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const optionBtns = document.querySelectorAll('.option-btn');
+
+        // Initialize
+        function init() {
+            loadQuestion(currentQuestionIndex);
+            setupEventListeners();
+        }
+
+        // Load question
+        function loadQuestion(index) {
+            const question = questions[index];
+            
+            // Update progress bar
+            const progress = ((index + 1) / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+            progressText.textContent = `문제 ${index + 1} / ${questions.length}`;
+            
+            // Update question
+            questionNumber.textContent = `Question ${index + 1}`;
+            questionText.textContent = question.question;
+            
+            // Update options
+            optionBtns.forEach((btn, i) => {
+                btn.textContent = question.options[i];
+                btn.classList.remove('selected');
+                if (userAnswers[index] === i) {
+                    btn.classList.add('selected');
+                }
+            });
+            
+            // Update navigation buttons
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === questions.length - 1;
+            
+            if (index === questions.length - 1) {
+                nextBtn.innerHTML = '완료 <span>✓</span>';
+            } else {
+                nextBtn.innerHTML = '다음 문제 <span>→</span>';
+            }
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Option selection
+            optionBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const selectedIndex = parseInt(btn.dataset.index);
+                    userAnswers[currentQuestionIndex] = selectedIndex;
+                    
+                    optionBtns.forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                });
+            });
+            
+            // Navigation
+            prevBtn.addEventListener('click', () => {
+                if (currentQuestionIndex > 0) {
+                    currentQuestionIndex--;
+                    loadQuestion(currentQuestionIndex);
+                }
+            });
+            
+            nextBtn.addEventListener('click', () => {
+                if (currentQuestionIndex < questions.length - 1) {
+                    currentQuestionIndex++;
+                    loadQuestion(currentQuestionIndex);
+                } else {
+                    // Show completion
+                    showCompletion();
+                }
+            });
+        }
+
+        // Show completion message
+        function showCompletion() {
+            const answeredCount = userAnswers.filter(a => a !== null).length;
+            alert(`모든 문제가 완료되었습니다!\n총 ${questions.length}문제 중 ${answeredCount}문제를 답변하셨습니다.`);
+        }
+
+        // Start the app
+        init();
+    </script>
+</body>
+</html>
