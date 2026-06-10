@@ -1621,6 +1621,249 @@ html, body {
   transform: translateY(0) scale(1);
 }
 
+/* [추가됨] Quiz Screen (문제 출제 화면) 스타일 */
+.quiz-inner {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 20px;
+}
+
+/* 프로그래스 바 */
+.quiz-progress-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.quiz-progress-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text2);
+  min-width: 42px;
+}
+.quiz-progress-track {
+  flex: 1;
+  height: 10px;
+  background: var(--surface);
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.quiz-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  border-radius: 6px;
+  transition: width 0.4s cubic-bezier(0.22,1,0.36,1);
+}
+.quiz-progress-count {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text);
+  min-width: 48px;
+  text-align: right;
+}
+
+/* 문제 카드 */
+.quiz-card {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+.quiz-card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.quiz-badge {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.quiz-source {
+  font-size: 12px;
+  color: var(--text3);
+  font-weight: 600;
+}
+.quiz-question {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+.quiz-image-placeholder {
+  width: 100%;
+  height: 160px;
+  background: var(--bg);
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text3);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* 4 개 객관식 선택지 버튼 그리드 */
+.quiz-options-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.quiz-option-btn {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+.quiz-option-btn:hover {
+  border-color: var(--primary);
+  background: rgba(124,110,250,0.06);
+  transform: translateY(-2px);
+}
+.quiz-option-btn:active {
+  transform: translateY(0);
+}
+.quiz-option-btn.selected {
+  border-color: var(--primary);
+  background: rgba(124,110,250,0.12);
+}
+.quiz-option-btn.correct {
+  border-color: var(--success);
+  background: var(--success-dim);
+}
+.quiz-option-btn.incorrect {
+  border-color: var(--danger);
+  background: rgba(244,63,94,0.08);
+}
+.option-letter {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text2);
+  flex-shrink: 0;
+}
+.quiz-option-btn.selected .option-letter {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.quiz-option-btn.correct .option-letter {
+  background: var(--success);
+  color: #fff;
+  border-color: var(--success);
+}
+.quiz-option-btn.incorrect .option-letter {
+  background: var(--danger);
+  color: #fff;
+  border-color: var(--danger);
+}
+.option-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+/* 피드백 메시지 영역 */
+.quiz-feedback {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.quiz-feedback.success {
+  background: var(--success-dim);
+  color: var(--success);
+}
+.quiz-feedback.error {
+  background: rgba(244,63,94,0.1);
+  color: var(--danger);
+}
+.feedback-icon {
+  font-size: 18px;
+}
+.feedback-text {
+  flex: 1;
+}
+
+/* 이전/다음 버튼 */
+.quiz-nav-buttons {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+.quiz-nav-btn {
+  flex: 1;
+  max-width: 140px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  border: none;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.quiz-prev-btn {
+  background: var(--surface);
+  color: var(--text2);
+  border: 2px solid var(--border);
+}
+.quiz-prev-btn:hover:not(:disabled) {
+  border-color: var(--text);
+  color: var(--text);
+}
+.quiz-prev-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.quiz-next-btn {
+  background: var(--primary);
+  color: #fff;
+  border: 2px solid var(--primary);
+}
+.quiz-next-btn:hover {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+  transform: translateY(-2px);
+}
+.quiz-next-btn:active {
+  transform: translateY(0);
+}
+/* [/추가됨] Quiz Screen 스타일 */
+
 .ready-check-wrap {
   width: 80px;
   height: 80px;
@@ -2633,6 +2876,68 @@ html, body {
       </button>
     </div>
   </div>
+
+  <!-- ══ QUIZ OVERLAY (문제 출제 화면) ══ -->
+  <!-- [추가됨] Fit IQ 문제 출제 화면 UI -->
+  <div id="screen-quiz" class="overlay-screen hidden">
+    <div class="quiz-inner">
+      <!-- 프로그래스 바 -->
+      <div class="quiz-progress-wrap">
+        <div class="quiz-progress-label">진행도</div>
+        <div class="quiz-progress-track">
+          <div class="quiz-progress-fill" id="quizProgressFill" style="width: 20%"></div>
+        </div>
+        <div class="quiz-progress-count" id="quizProgressCount">1 / 5</div>
+      </div>
+
+      <!-- 문제 카드 -->
+      <div class="quiz-card">
+        <div class="quiz-card-header">
+          <span class="quiz-badge">🧠 실전 퀴즈</span>
+          <span class="quiz-source">🎙️ 멀티미디어소프트웨어개론 3주차</span>
+        </div>
+        <div class="quiz-question" id="quizQuestion">
+          멀티미디어 데이터를 압축하는 국제 표준 규격은 무엇인가요?
+        </div>
+        <div class="quiz-image-placeholder" id="quizImagePlaceholder" style="display:none;">
+          <span>🖼️ 문제 이미지 영역</span>
+        </div>
+      </div>
+
+      <!-- 4 개 객관식 선택지 버튼 -->
+      <div class="quiz-options-grid">
+        <button class="quiz-option-btn" data-index="0">
+          <span class="option-letter">A</span>
+          <span class="option-text" id="quizOption0">MPEG</span>
+        </button>
+        <button class="quiz-option-btn" data-index="1">
+          <span class="option-letter">B</span>
+          <span class="option-text" id="quizOption1">JPEG</span>
+        </button>
+        <button class="quiz-option-btn" data-index="2">
+          <span class="option-letter">C</span>
+          <span class="option-text" id="quizOption2">PNG</span>
+        </button>
+        <button class="quiz-option-btn" data-index="3">
+          <span class="option-letter">D</span>
+          <span class="option-text" id="quizOption3">GIF</span>
+        </button>
+      </div>
+
+      <!-- 피드백 메시지 영역 -->
+      <div class="quiz-feedback" id="quizFeedback" style="display:none;">
+        <span class="feedback-icon" id="quizFeedbackIcon"></span>
+        <span class="feedback-text" id="quizFeedbackText"></span>
+      </div>
+
+      <!-- 이전/다음 버튼 -->
+      <div class="quiz-nav-buttons">
+        <button class="quiz-nav-btn quiz-prev-btn" id="quizPrevBtn" disabled>← 이전</button>
+        <button class="quiz-nav-btn quiz-next-btn" id="quizNextBtn">다음 →</button>
+      </div>
+    </div>
+  </div>
+  <!-- [/추가됨] Fit IQ 문제 출제 화면 UI -->
 
   <!-- ══ SWIPE GUIDE OVERLAY ══ -->
   <div id="swipe-guide">
