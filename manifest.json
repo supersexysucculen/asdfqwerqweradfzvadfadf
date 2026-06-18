@@ -1,6 +1,6 @@
 {
-  "name": "StudyAI - 스마트한 학습 보조",
-  "short_name": "StudyAI",
+  "name": "Fit IQ - 스마트한 학습 보조",
+  "short_name": "Fit IQ",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#ffffff",
